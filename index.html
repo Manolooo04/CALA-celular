@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cala Negocios</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="screen screen-home" id="homeScreen">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-logo">CN</span>
+          <span class="brand-name" data-i18n="app-name">Cala Negocios</span>
+        </div>
+        <button class="icon-button" id="languageBtn" aria-label="Cambiar idioma" data-i18n="language">ES</button>
+      </header>
+
+      <div class="location-card" id="locationCard">
+        <span class="location-dot">•</span>
+        <div>
+          <strong id="selectedLocation">OAKBERRY Barranco</strong>
+          <p data-i18n="select-store">Selecciona la tienda que quieres usar</p>
+        </div>
+      </div>
+
+      <div class="card primary-card">
+        <h1 data-i18n="choose-option">Elige una opción</h1>
+        <button class="action-button" id="scanCardBtn" data-i18n="scan-card">Escanear QR tarjeta</button>
+        <button class="action-button secondary" id="scanRewardBtn" data-i18n="scan-reward">Escanear QR recompensa</button>
+      </div>
+
+      <div class="spacer"></div>
+    </section>
+
+    <section class="screen screen-profile hidden" id="profileScreen">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-logo">CN</span>
+          <span class="brand-name" data-i18n="profile-title">Mi Perfil</span>
+        </div>
+        <button class="icon-button" id="backToHomeBtn" aria-label="Volver">←</button>
+      </header>
+
+      <div class="profile-content">
+        <div class="profile-card">
+          <div class="avatar">G</div>
+          <div class="profile-info">
+            <h2>Gianmarco Rojo</h2>
+            <p>grojopaseta@gmail.com</p>
+          </div>
+        </div>
+
+        <div class="data-card">
+          <div class="data-row">
+            <div class="data-row-label">
+              <svg class="data-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="M6 9l6 4 6-4"></path>
+              </svg>
+              <span data-i18n="email">Correo electrónico</span>
+            </div>
+            <strong>grojopaseta@gmail.com</strong>
+          </div>
+          <div class="data-row">
+            <div class="data-row-label">
+              <svg class="data-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span data-i18n="phone">Teléfono</span>
+            </div>
+            <strong>+5190389364</strong>
+          </div>
+        </div>
+
+        <button class="link-button" id="manualBtn" data-i18n="manual">
+          <span>Manual de Uso</span>
+          <svg class="manual-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <button class="link-button danger" id="logoutBtn" data-i18n="logout">Cerrar sesión</button>
+      </div>
+    </section>
+
+    <!-- BOTTOM NAVIGATION (Always visible) -->
+    <div class="bottom-nav">
+      <button class="tab active" id="qrTab">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+          <path d="M6 10V6"></path>
+          <path d="M10 6H6"></path>
+          <path d="M18 10V6"></path>
+          <path d="M22 6H18"></path>
+          <path d="M18 24V20"></path>
+          <path d="M22 20H18"></path>
+        </svg>
+        <span data-i18n="qr">QR</span>
+      </button>
+      <button class="tab" id="profileTab">
+        <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span data-i18n="profile">Perfil</span>
+      </button>
+    </div>
+
+    <section class="screen screen-scanner hidden" id="scannerScreen">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-logo">CN</span>
+          <span class="brand-name" data-i18n="app-name">Cala Negocios</span>
+        </div>
+        <button class="icon-button" id="closeScannerBtn" aria-label="Cerrar escáner">×</button>
+      </header>
+
+      <div class="scanner-top">
+        <div class="location-card small">
+          <span class="location-dot">•</span>
+          <div>
+            <strong id="scannerLocation">OAKBERRY Barranco</strong>
+            <p id="scannerModeLabel">Escanear QR tarjeta</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="scanner-frame">
+        <video id="video" autoplay playsinline muted></video>
+        <div class="scan-overlay">
+          <div class="scan-box"></div>
+        </div>
+      </div>
+
+      <div class="scanner-footer">
+        <p id="scannerInstructions" data-i18n="scan-instructions">Centra el código QR dentro del recuadro</p>
+        <button class="action-button secondary" id="cancelScanBtn" data-i18n="cancel">Cancelar</button>
+      </div>
+    </section>
+
+    <div class="modal hidden" id="stampModal">
+      <div class="modal-content">
+        <h2 data-i18n="stamps">Cantidad de estampilla</h2>
+        <div class="stamp-display">
+          <input type="number" id="stampQuantity" value="1" min="1" max="999" />
+        </div>
+        <button class="action-button" id="continueStampBtn" data-i18n="continue">Continuar</button>
+        <button class="link-button" id="cancelStampBtn" data-i18n="cancel">Cancelar</button>
+      </div>
+    </div>
+
+    <div class="modal hidden" id="manualModal">
+      <div class="modal-content modal-manual">
+        <button class="modal-close-btn" id="closeManualModalBtn">←</button>
+        <h2 data-i18n="manual-title">¿Cómo usar la app?</h2>
+        <div class="manual-content">
+          <div class="manual-section">
+            <h3>1. Escanear Tarjeta/Pase</h3>
+            <p>Dirígete a la pantalla principal y apunta la cámara hacia el código QR del pase del cliente para registrar su visita.</p>
+          </div>
+          <div class="manual-section">
+            <h3>2. Escanear Recompensa/Premio</h3>
+            <p>Los QR de premios SÓLO vienen en el correo enviado al cliente. NO escanees el pase para canjear premios, el cliente debe mostrar el QR que recibió en su email.</p>
+          </div>
+          <div class="manual-section">
+            <h3>3. Registro de Gastos</h3>
+            <p>Después de escanear, ingresa el monto gastado por el cliente para acumular puntos o estampillas.</p>
+          </div>
+          <div class="manual-section">
+            <h3>4. Problemas con Renovación de Pases</h3>
+            <p>Si hay problemas con el flujo de renovación, es mejor eliminar al cliente desde la base de datos y que se vuelva a registrar. Asegúrate de que el cliente tenga buena conexión a internet.</p>
+          </div>
+          <div class="manual-section">
+            <h3>5. Errores de Acceso</h3>
+            <p>Si tienes error de acceso o no puedes escanear un QR, pregunta a tu administrador si tienes permiso para esta ubicación. Si la ubicación no aparece en tu lista desplegable, significa que no tienes permisos asignados.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal hidden" id="locationModal">
+     <div class="modal-content">
+       <button class="modal-close-btn" id="closeLocationModalBtn">×</button>
+       <h2 data-i18n="select-location">Seleccionar Ubicación</h2>
+       <p data-i18n="app-name">Cala Negocios</p>
+       <div class="search-box">
+         <input type="text" id="locationSearch" placeholder="Buscar ubicación..." data-i18n-placeholder="search-location" />
+       </div>
+       <div class="locations-list" id="locationsList">
+         <div class="location-option" data-location="Amini">
+           <div class="location-option-content">
+             <strong>Amini</strong>
+           </div>
+           <svg class="location-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+             <polyline points="9 18 15 12 9 6"></polyline>
+           </svg>
+         </div>
+         <div class="location-option" data-location="Oakberry Chacarilla">
+           <div class="location-option-content">
+             <strong>Oakberry Chacarilla</strong>
+           </div>
+           <svg class="location-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+             <polyline points="9 18 15 12 9 6"></polyline>
+           </svg>
+         </div>
+         <div class="location-option" data-location="OAKBERRY Barranco">
+           <div class="location-option-content">
+             <strong>OAKBERRY Barranco</strong>
+           </div>
+           <svg class="location-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+             <polyline points="9 18 15 12 9 6"></polyline>
+           </svg>
+         </div>
+       </div>
+     </div>
+    </div>
+
+    <div class="modal hidden" id="authModal">
+      <div class="modal-content modal-auth">
+        <button class="modal-close-btn" id="closeAuthModalBtn">×</button>
+        <h2 id="authTitle" data-i18n="login">Iniciar sesión</h2>
+        <form id="authForm">
+          <label>
+            <span data-i18n="email">Correo electrónico</span>
+            <input type="email" id="authEmail" placeholder="tu@email.com" required />
+          </label>
+          <label>
+            <span data-i18n="password">Contraseña</span>
+            <input type="password" id="authPassword" placeholder="••••••••" required />
+          </label>
+          <button class="action-button" type="submit" id="authSubmitBtn" data-i18n="login">Iniciar sesión</button>
+        </form>
+        <div class="auth-divider" data-i18n="or">o</div>
+        <button class="link-button" id="switchAuthModeBtn" data-i18n="no-account">¿No tienes cuenta? Regístrate</button>
+      </div>
+    </div>
+
+    <div class="modal hidden" id="resultModal">
+      <div class="modal-content">
+        <h2 data-i18n="qr-detected">QR detectado</h2>
+        <p id="resultText"></p>
+        <form id="customerForm">
+          <label>
+            <span data-i18n="customer-name">Nombre del cliente</span>
+            <input type="text" id="customerName" placeholder="Ingresa el nombre" required />
+          </label>
+          <label>
+            <span data-i18n="email">Correo</span>
+            <input type="email" id="customerEmail" placeholder="cliente@mail.com" required />
+          </label>
+          <label>
+            <span data-i18n="phone">Teléfono</span>
+            <input type="tel" id="customerPhone" placeholder="+51 9XXXXXXXX" required />
+          </label>
+          <button class="action-button" type="submit" data-i18n="save">Guardar datos</button>
+        </form>
+        <button class="link-button danger" id="closeResultBtn" data-i18n="close">Cerrar</button>
+      </div>
+    </div>
+
+    <div class="modal hidden" id="languageModal">
+      <div class="modal-content">
+        <button class="modal-close-btn" id="closeLanguageModalBtn">×</button>
+        <h2 data-i18n="select-language">Seleccionar idioma</h2>
+        <div class="language-options">
+          <button class="language-option" data-language="es">
+            <span>🇪🇸</span>
+            <span>Español</span>
+          </button>
+          <button class="language-option" data-language="it">
+            <span>🇮🇹</span>
+            <span>Italiano</span>
+          </button>
+          <button class="language-option" data-language="en">
+            <span>🇬🇧</span>
+            <span>English</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
